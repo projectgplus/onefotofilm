@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodak Eastman Vision3 500T [5219] — onefotofilm.com</title>
+  <meta name="description" content="Film photography portfolio shot on Kodak Eastman Vision3 500T [5219]. A collection of cinematic film photographs by piyabutchairatna.photography." />
+  <meta property="og:title" content="Kodak Eastman Vision3 500T [5219]" />
+  <meta property="og:description" content="Film photography portfolio shot on Kodak Eastman Vision3 500T [5219]" />
+  <meta property="og:url" content="https://onefotofilm.com" />
+  <meta property="og:type" content="website" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0c0b09;
+      --surface: #141210;
+      --border: #2a2520;
+      --text-primary: #e8e0d4;
+      --text-muted: #7a6f65;
+      --accent: #c8a96e;
+      --grain-opacity: 0.035;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ── Film grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-eyebrow {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    h1 span.bracket {
+      color: var(--accent);
+    }
+
+    .header-sub {
+      margin-top: 0.75rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .film-strip {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 1.5rem;
+    }
+
+    .film-strip span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--border);
+      border-radius: 1px;
+      background: var(--surface);
+    }
+
+    .film-strip span:nth-child(3n+2) {
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    /* ── Gallery ── */
+    main {
+      flex: 1;
+      padding: 2rem 1.25rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .gallery-count {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-align: right;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    /* Masonry columns */
+    .gallery {
+      columns: 3 280px;
+      column-gap: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .gallery { columns: 2 140px; column-gap: 0.5rem; }
+    }
+
+    @media (max-width: 360px) {
+      .gallery { columns: 1; }
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 0.75rem;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .gallery-item img.loaded {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.55) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after { opacity: 1; }
+
+    .frame-num {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.6rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      color: rgba(200,169,110,0.8);
+      letter-spacing: 0.1em;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .frame-num { opacity: 1; }
+
+    /* Skeleton loader */
+    .gallery-item .skeleton {
+      width: 100%;
+      aspect-ratio: 3/2;
+      background: linear-gradient(90deg, var(--surface) 25%, #1e1a16 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ── Lightbox ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 6, 0.96);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox-img {
+      max-width: 90vw;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+      box-shadow: 0 0 80px rgba(0,0,0,0.9);
+      transition: opacity 0.2s ease;
+    }
+
+    #lightbox-img.fading { opacity: 0; }
+
+    #lightbox-counter {
+      font-family: 'Courier New', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .lb-btn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      z-index: 10001;
+    }
+
+    .lb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #lb-prev { left: 1rem; }
+    #lb-next { right: 1rem; }
+
+    #lb-close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: border-color 0.2s, color 0.2s;
+      z-index: 10001;
+    }
+
+    #lb-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 2;
+    }
+
+    .footer-logo strong {
+      color: var(--text-primary);
+      font-weight: normal;
+    }
+
+    .footer-divider {
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--border);
+      margin: 0.75rem auto;
+    }
+
+    .footer-powered {
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 2.5rem 1.25rem 2rem; }
+      main { padding: 1.5rem 0.75rem 2rem; }
+      .lb-btn { width: 36px; height: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="header-eyebrow">Film Photography Portfolio</span>
+    <h1>Kodak Eastman Vision3 500T <span class="bracket">[5219]</span></h1>
+    <p class="header-sub">Cinematic Color Negative · ISO 500 · Tungsten Balanced</p>
+    <div class="film-strip" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <main>
+    <p class="gallery-count" id="gallery-count"></p>
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8592;</button>
+    <div id="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <button class="lb-btn" id="lb-next" aria-label="Next">&#8594;</button>
+    <p id="lightbox-counter"></p>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <strong>Onefotofile.com</strong><br>
+      A part of one-foto.com
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-powered">Powered by piyabutchairatna.photography</p>
+  </footer>
+
+  <script>
+    const FOLDER = 'Kodak Eastman Vision3 500T';
+    const IMAGES = [
+      '000001.JPG','000004.JPG','000005.JPG','000006.JPG','000007.JPG',
+      '000008.JPG','000009.JPG','000010.JPG','000012.JPG','000013.JPG',
+      '000019.JPG','000026.JPG','000039.JPG','000040.JPG','000041.JPG',
+      '000042.JPG','000043.JPG','000044.JPG','000045.JPG','000046.JPG',
+      '000047.JPG','000048.JPG','000049.JPG','000050.JPG','000053.JPG',
+      '000061.JPG'
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const lbEl    = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lightbox-img');
+    const lbCount = document.getElementById('lightbox-counter');
+    let   current = 0;
+
+    // Set count
+    document.getElementById('gallery-count').textContent =
+      `${IMAGES.length} frames`;
+
+    // Build gallery
+    IMAGES.forEach((file, i) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', `Frame ${file.replace('.JPG','')}`);
+
+      const skel = document.createElement('div');
+      skel.className = 'skeleton';
+      item.appendChild(skel);
+
+      const img = document.createElement('img');
+      const src = `${FOLDER}/${file}`;
+      img.alt = `Frame ${file.replace('.JPG','')} — Kodak Eastman Vision3 500T`;
+      img.loading = i < 6 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+
+      img.onload = () => {
+        skel.remove();
+        img.classList.add('loaded');
+      };
+      img.onerror = () => { skel.style.animationPlayState = 'paused'; };
+      img.src = src;
+      item.appendChild(img);
+
+      const num = document.createElement('span');
+      num.className = 'frame-num';
+      num.textContent = file.replace('.JPG','');
+      item.appendChild(num);
+
+      const open = () => openLightbox(i);
+      item.addEventListener('click', open);
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+
+      gallery.appendChild(item);
+    });
+
+    // Lightbox
+    function openLightbox(idx) {
+      current = idx;
+      lbImg.src = `${FOLDER}/${IMAGES[idx]}`;
+      lbImg.alt = `Frame ${IMAGES[idx].replace('.JPG','')}`;
+      lbCount.textContent = `${idx + 1} / ${IMAGES.length} · ${IMAGES[idx].replace('.JPG','')}`;
+      lbEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbImg.focus();
+    }
+
+    function closeLightbox() {
+      lbEl.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function navigate(dir) {
+      const next = (current + dir + IMAGES.length) % IMAGES.length;
+      lbImg.classList.add('fading');
+      setTimeout(() => {
+        current = next;
+        lbImg.src = `${FOLDER}/${IMAGES[next]}`;
+        lbImg.alt = `Frame ${IMAGES[next].replace('.JPG','')}`;
+        lbCount.textContent = `${next + 1} / ${IMAGES.length} · ${IMAGES[next].replace('.JPG','')}`;
+        lbImg.classList.remove('fading');
+      }, 180);
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => navigate(-1));
+    document.getElementById('lb-next').addEventListener('click', () => navigate(1));
+
+    lbEl.addEventListener('click', e => { if (e.target === lbEl) closeLightbox(); });
+
+    document.addEventListener('keydown', e => {
+      if (!lbEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+
+    // Touch swipe for mobile lightbox
+    let touchStartX = 0;
+    lbEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lbEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  </script>
+</body>
+</html>
